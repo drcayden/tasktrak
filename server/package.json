@@ -1,0 +1,18 @@
+{
+  "scripts": {
+    "cdk": "cdk"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "^2.140.0",
+    "aws-sdk": "^2.1614.0",
+    "cdk": "^2.140.0",
+    "constructs": "^10.3.0",
+    "eslint": "^9.2.0"
+  },
+  "devDependencies": {
+    "@tsconfig/recommended": "^1.0.6",
+    "@types/aws-lambda": "^8.10.137",
+    "@types/node": "^20.12.10",
+    "esbuild": "^0.20.2"
+  }
+}

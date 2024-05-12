@@ -8,7 +8,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/drcayden/tasktrak.git"
+    "url": "git+https://github.com/aSehat/taskTrak.git"
   },
   "keywords": [
     "task",
@@ -21,11 +21,11 @@
   ],
   "author": "Cayden Chung",
   "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/drcayden/tasktrak/issues"
-  },
-  "homepage": "https://github.com/drcayden/tasktrak#readme",
   "devDependencies": {
-    "typescript": "^5.4.4"
+    "typescript": "^5.4.4",
+    "@tsconfig/recommended": "^1.0.6",
+    "@types/aws-lambda": "^8.10.137",
+    "@types/node": "^20.12.10",
+    "esbuild": "^0.20.2"
   }
 }
