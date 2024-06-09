@@ -35,3 +35,7 @@ export type UpdateTaskParams = {
   metaData?: String;
   status?: "New" | "In_Progress" | "Completed" | "Cancelled";
 };
+
+export type CancelTaskParams = {
+  id: String;
+};

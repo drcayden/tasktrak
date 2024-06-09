@@ -4,6 +4,8 @@ import * as apiGateway from "aws-cdk-lib/aws-apigateway";
 import { NodejsFunction } from "aws-cdk-lib/aws-lambda-nodejs";
 import { Construct } from "constructs";
 import * as path from "path";
+import { create } from "domain";
+require("dotenv").config();
 
 // Create a Cloud Formation Stack
 // Definition: A stack is a collection of Aws resources that we can manage as a single unit
@@ -31,12 +33,40 @@ class MyStack extends awsCdkLib.Stack {
       bundling: {
         minify: true, // Should the code be minified?
       },
+      environment: {
+        mDbId: process.env.mDBConectionString,
+      } as { [key: string]: string },
     });
 
     // Create an API Gateway Resource - /hello
-    const resource = api.root.addResource("hello");
+    const helloResource = api.root.addResource("hello");
     // Create a method for the /hello resource
-    resource.addMethod("GET", new apiGateway.LambdaIntegration(helloWorldFn));
+    helloResource.addMethod(
+      "GET",
+      new apiGateway.LambdaIntegration(helloWorldFn),
+    );
+
+    const createTaskFn = new NodejsFunction(this, "createTaskFunction", {
+      runtime: lambda.Runtime.NODEJS_20_X, // What is the runtime of the lambda function
+      entry: path.join(__dirname, "./src/api/createTask.ts"), // Where is the file that we want to run?
+      handler: "main", // What funtion should be run inside the file?
+      functionName: "createTaskFunction",
+      memorySize: 128, // How much memory should be allocated to the function? Also affects the CPU
+      bundling: {
+        minify: true, // Should the code be minified?
+      },
+      environment: {
+        mDbId: process.env.mDBConectionString,
+      } as { [key: string]: string },
+    });
+
+    // Create an API Gateway Resource - /task
+    const createTaskResource = api.root.addResource("task");
+    // Create a method for the /task resource
+    createTaskResource.addMethod(
+      "POST",
+      new apiGateway.LambdaIntegration(createTaskFn),
+    );
   }
 }
 
