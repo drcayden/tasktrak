@@ -3,11 +3,20 @@ import {
   Task,
   CreateTaskParams,
   UpdateTaskParams,
-  CancelTaskParams,
+  GetTaskParams
 } from "../../../types/task";
 import { v4 as uuidv4 } from "uuid";
 
 export const TaskModel = {
+  async getTask(params: GetTaskParams): Promise<Task | null | undefined> {
+    const db = await connect();
+    const task = db?.collection("tasks").findOne<Task>(
+      { id: params.id, user: params.user }, 
+      { projection: {_id: 0} }
+    );
+    return task;
+  },
+
   async createTask(params: CreateTaskParams): Promise<Task> {
     const db = await connect();
     const task: Task = {
@@ -21,21 +30,75 @@ export const TaskModel = {
       deadline: params.deadline,
       category: params.category,
       metaData: params.metaData,
-      status: "New",
+      status: "NEW",
     };
 
-    await db?.collection("tasks").insertOne(task);
+    const result = await db?.collection("tasks").insertOne(task);
+
+    if (!result || !result.acknowledged) {
+      throw new Error("Failed to create task");
+    }
+
     return task;
   },
 
-  async cancelTask(params: CancelTaskParams): Promise<any> {
+  async cancelTask(params: UpdateTaskParams): Promise<Task | null | undefined> {
     const db = await connect();
-    await db
-      ?.collection("tasks")
-      .findOneAndUpdate(
-        { $eq: { id: params.id } },
-        { $set: { status: "Cancelled" } },
-      );
-    return db;
+
+    const result = await db?.collection<Task>("tasks").findOneAndUpdate(
+      {
+        id: params.id, user: params.user
+      }, {
+        $set: {
+          status: "CANCELLED",
+          updatedAt: new Date(),
+        }
+      }, 
+      { 
+        returnDocument: "after" 
+      });
+
+    return result;
+  },
+  
+  async startTask(params: UpdateTaskParams): Promise<Task | null | undefined> {
+    const db = await connect();
+
+    const result = await db?.collection<Task>("tasks").findOneAndUpdate(
+      {
+        id: params.id, user: params.user
+      }, {
+        $set: {
+          status: "IN_PROGRESS",
+          startedAt: new Date(),
+          updatedAt: new Date(),
+          finishedAt: new Date(1970, 1),
+        }
+      }, 
+      { 
+        returnDocument: "after" 
+      });
+
+    return result;
+  },
+
+  async finishTask(params: UpdateTaskParams): Promise<Task | null | undefined> {
+    const db = await connect();
+
+    const result = await db?.collection<Task>("tasks").findOneAndUpdate(
+      {
+        id: params.id, user: params.user
+      }, {
+        $set: {
+          status: "FINISHED",
+          finishedAt: new Date(),
+          updatedAt: new Date()
+        }
+      }, 
+      { 
+        returnDocument: "after" 
+      });
+
+    return result;
   },
 };

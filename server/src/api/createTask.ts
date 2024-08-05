@@ -9,7 +9,7 @@ const taskZodSchema = z.object({
   name: z.string(),
   user: z.string(),
   description: z.string().optional(),
-  priority: z.enum(["Low", "Medium", "High", "Urgent"]),
+  priority: z.enum(["LOW", "MEDIUM", "HIGH", "URGENT"]),
   deadline: z.coerce.date().optional(),
   category: z.string().optional(),
   metadata: z.string().optional(),
@@ -21,9 +21,7 @@ class ParseError extends Error {
   }
 }
 
-export const main: APIGatewayProxyHandler = async (
-  event: AWSLambda.APIGatewayProxyEvent,
-) => {
+export const main = async (event: AWSLambda.APIGatewayProxyEvent) => {
   try {
     const body = await taskZodSchema.safeParseAsync(
       JSON.parse(event.body || "{}"),

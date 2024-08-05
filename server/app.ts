@@ -61,11 +61,104 @@ class MyStack extends awsCdkLib.Stack {
     });
 
     // Create an API Gateway Resource - /task
-    const createTaskResource = api.root.addResource("task");
+    const taskResource = api.root.addResource("task");
+    
     // Create a method for the /task resource
-    createTaskResource.addMethod(
+    taskResource.addMethod(
       "POST",
       new apiGateway.LambdaIntegration(createTaskFn),
+    );
+
+    const getTaskFn = new NodejsFunction(this, "getTaskFunction", {
+      runtime: lambda.Runtime.NODEJS_20_X, // What is the runtime of the lambda function
+      entry: path.join(__dirname, "./src/api/getTask.ts"), // Where is the file that we want to run?
+      handler: "main", // What funtion should be run inside the file?
+      functionName: "getTaskFunction",
+      memorySize: 128, // How much memory should be allocated to the function? Also affects the CPU
+      bundling: {
+        minify: true, // Should the code be minified?
+      },
+      environment: {
+        mDbId: process.env.mDBConectionString,
+      } as { [key: string]: string },
+    });
+
+    // Create an API Gateway Resource - /task/{id}
+    const taskResourceWithId = taskResource.addResource("{id}");
+
+    // Create a method for the /task/{id} resource
+    taskResourceWithId.addMethod(
+      "GET",
+      new apiGateway.LambdaIntegration(getTaskFn),
+    );
+
+    const cancelTaskFn = new NodejsFunction(this, "cancelTaskFunction", {
+      runtime: lambda.Runtime.NODEJS_20_X, // What is the runtime of the lambda function
+      entry: path.join(__dirname, "./src/api/cancelTask.ts"), // Where is the file that we want to run?
+      handler: "main", // What funtion should be run inside the file?
+      functionName: "cancelTaskFunction",
+      memorySize: 128, // How much memory should be allocated to the function? Also affects the CPU
+      bundling: {
+      minify: true, // Should the code be minified?
+      },
+      environment: {
+      mDbId: process.env.mDBConectionString,
+      } as { [key: string]: string },
+    });
+
+    // Create an API Gateway Resource - /task/cancel
+    const taskResourceWithCancel = taskResourceWithId.addResource("cancel");
+
+    // Create a method for the /task/{id}/cancel resource
+    taskResourceWithCancel.addMethod(
+      "POST",
+      new apiGateway.LambdaIntegration(cancelTaskFn),
+    );
+
+    const finishTaskFn = new NodejsFunction(this, "finishTaskFunction", {
+      runtime: lambda.Runtime.NODEJS_20_X, // What is the runtime of the lambda function
+      entry: path.join(__dirname, "./src/api/finishTask.ts"), // Where is the file that we want to run?
+      handler: "main", // What funtion should be run inside the file?
+      functionName: "finishTaskFunction",
+      memorySize: 128, // How much memory should be allocated to the function? Also affects the CPU
+      bundling: {
+      minify: true, // Should the code be minified?
+      },
+      environment: {
+      mDbId: process.env.mDBConectionString,
+      } as { [key: string]: string },
+    });
+
+    // Create an API Gateway Resource - /task/cancel
+    const taskResourceWithFinish = taskResourceWithId.addResource("finish");
+
+    // Create a method for the /task/{id}/finish resource
+    taskResourceWithFinish.addMethod(
+      "POST",
+      new apiGateway.LambdaIntegration(finishTaskFn),
+    );
+    
+    const startTaskFn = new NodejsFunction(this, "startTaskFunction", {
+      runtime: lambda.Runtime.NODEJS_20_X, // What is the runtime of the lambda function
+      entry: path.join(__dirname, "./src/api/startTask.ts"), // Where is the file that we want to run?
+      handler: "main", // What funtion should be run inside the file?
+      functionName: "startTaskFunction",
+      memorySize: 128, // How much memory should be allocated to the function? Also affects the CPU ;DEFAULT=128
+      bundling: {
+      minify: true, // Should the code be minified?
+      },
+      environment: {
+      mDbId: process.env.mDBConectionString,
+      } as { [key: string]: string },
+    });
+
+    // Create an API Gateway Resource - /task/start
+    const taskResourceWithStart = taskResourceWithId.addResource("start");
+
+    // Create a method for the /task/{id}/finish resource
+    taskResourceWithStart.addMethod(
+      "POST",
+      new apiGateway.LambdaIntegration(startTaskFn),
     );
   }
 }

@@ -22,6 +22,18 @@ export const badRequest = (message: string) => {
   };
 };
 
+export const notFound = (message: string) => {
+  return {
+    statusCode: 404,
+    body: JSON.stringify({
+      message,
+    }),
+    headers: {
+      "Content-Type": "application/json",
+    },
+  };
+}
+
 export const internalServerError = (message: string) => {
   return {
     statusCode: 500,

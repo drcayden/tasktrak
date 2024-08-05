@@ -1,3 +1,6 @@
+type Priorities = "LOW" | "MEDIUM" | "HIGH" | "URGENT";
+type Statuses = "NEW" | "IN_PROGRESS" | "FINISHED" | "CANCELLED";
+
 export type Task = {
   id: String;
   name: String;
@@ -5,20 +8,25 @@ export type Task = {
   createdAt: Date;
   updatedAt: Date;
   description?: String;
-  priority: "Low" | "Medium" | "High" | "Urgent";
+  priority: Priorities;
   deadline?: Date;
   startedAt?: Date;
   finishedAt?: Date;
   category?: String;
   metaData?: String;
-  status: "New" | "In_Progress" | "Completed" | "Cancelled";
+  status: Statuses;
+};
+
+export type GetTaskParams = {
+  id: String;
+  user: String;
 };
 
 export type CreateTaskParams = {
   name: String;
   user: String;
   description?: String;
-  priority: "Low" | "Medium" | "High" | "Urgent";
+  priority: Priorities;
   deadline?: Date;
   category?: String;
   metaData?: String;
@@ -27,15 +35,9 @@ export type CreateTaskParams = {
 export type UpdateTaskParams = {
   id: String;
   user: String;
-  priority?: "Low" | "Medium" | "High" | "Urgent";
+  priority?: Priorities;
   deadline?: Date;
-  startedAt?: Date;
-  finishedAt?: Date;
   category?: String;
   metaData?: String;
-  status?: "New" | "In_Progress" | "Completed" | "Cancelled";
 };
 
-export type CancelTaskParams = {
-  id: String;
-};
