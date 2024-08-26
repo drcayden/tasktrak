@@ -3,7 +3,8 @@ import {
   Task,
   CreateTaskParams,
   UpdateTaskParams,
-  GetTaskParams
+  GetTaskParams,
+  ListTasksParams
 } from "../../../types/task";
 import { v4 as uuidv4 } from "uuid";
 
@@ -41,6 +42,27 @@ export const TaskModel = {
 
     return task;
   },
+
+  async updateTask(params: UpdateTaskParams): Promise<Task | null | undefined> {
+    const db = await connect();
+    const result = await db?.collection<Task>("tasks").findOneAndUpdate(
+      {
+        id: params.id, user: params.user
+      }, {
+        $set: {
+          priority: params.priority,
+          deadline: params.deadline,
+          category: params.category,
+          metaData: params.metaData,
+        }
+      },
+      {
+        returnDocument: "after"
+      }
+    );
+    return result;
+  },
+
 
   async cancelTask(params: UpdateTaskParams): Promise<Task | null | undefined> {
     const db = await connect();
@@ -101,4 +123,20 @@ export const TaskModel = {
 
     return result;
   },
+  
+  async listTasks(params: ListTasksParams): Promise<{tasks: Task[] | undefined, hasNext: boolean}> { 
+    console.log(`params: ${JSON.stringify(params)}`);
+    const db = await connect();
+    console.log("connected");
+
+    const tasks = await db?.collection<Task>("tasks").find({
+      user: params.user
+    }, {
+      skip: params.limit * (params.page - 1),
+      limit: params.limit,
+      sort: params.sort
+    }).toArray();
+    console.log(`mongodb return value: ${tasks}`);
+    return {tasks, hasNext: tasks?.length === params.limit };
+  }
 };

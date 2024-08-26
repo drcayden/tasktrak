@@ -148,7 +148,7 @@ class MyStack extends awsCdkLib.Stack {
       minify: true, // Should the code be minified?
       },
       environment: {
-      mDbId: process.env.mDBConectionString,
+        mDbId: process.env.mDBConectionString,
       } as { [key: string]: string },
     });
 
@@ -159,6 +159,49 @@ class MyStack extends awsCdkLib.Stack {
     taskResourceWithStart.addMethod(
       "POST",
       new apiGateway.LambdaIntegration(startTaskFn),
+    );
+
+    const updateTaskFn = new NodejsFunction(this, "updateTaskFunction", {
+      runtime: lambda.Runtime.NODEJS_20_X, // What is the runtime of the lambda function
+      entry: path.join(__dirname, "./src/api/updateTask.ts"), // Where is the file that we want to run?
+      handler: "main", // What funtion should be run inside the file?
+      functionName: "updateTaskFunction",
+      memorySize: 128, // How much memory should be allocated to the function? Also affects the CPU ;DEFAULT=128
+      bundling: {
+      minify: true, // Should the code be minified?
+      },
+      environment: {
+        mDbId: process.env.mDBConectionString,
+      } as { [key: string]: string },
+    });
+
+    // Create a method for the /task/{id}/ resource
+    taskResourceWithId.addMethod(
+      "PATCH",
+      new apiGateway.LambdaIntegration(updateTaskFn),
+    );
+
+    const listTaskFn = new NodejsFunction(this, "listTaskFunction", {
+      runtime: lambda.Runtime.NODEJS_20_X, // What is the runtime of the lambda function
+      entry: path.join(__dirname, "./src/api/listTasks.ts"), // Where is the file that we want to run?
+      handler: "main", // What funtion should be run inside the file?
+      functionName: "listTaskFunction",
+      memorySize: 128, // How much memory should be allocated to the function? Also affects the CPU
+      bundling: {
+        minify: true, // Should the code be minified?
+      },
+      environment: {
+        mDbId: process.env.mDBConectionString,
+      } as { [key: string]: string },
+    });
+
+    // Create an API Gateway Resource - /task/list
+    const tasksResourceWithList = api.root.addResource("tasks");
+
+    // Create a method for the /task/{id} resource
+    tasksResourceWithList.addMethod(
+      "GET",
+      new apiGateway.LambdaIntegration(listTaskFn),
     );
   }
 }

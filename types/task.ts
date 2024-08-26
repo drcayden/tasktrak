@@ -1,5 +1,6 @@
 type Priorities = "LOW" | "MEDIUM" | "HIGH" | "URGENT";
 type Statuses = "NEW" | "IN_PROGRESS" | "FINISHED" | "CANCELLED";
+type Sorts = "asc" | "desc";
 
 export type Task = {
   id: String;
@@ -41,3 +42,9 @@ export type UpdateTaskParams = {
   metaData?: String;
 };
 
+export type ListTasksParams = {
+  user: String;
+  page: number;
+  limit: number;
+  sort: Sorts;
+}

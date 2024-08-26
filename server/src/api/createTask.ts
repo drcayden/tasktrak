@@ -1,8 +1,5 @@
-import { APIGatewayProxyHandler } from "aws-lambda";
-import { connect } from "../db/dbConnection";
 import { TaskModel } from "../models/TaskModel";
 import { z } from "zod";
-import { Task, CreateTaskParams } from "../../../types/task";
 import { badRequest, internalServerError, success } from "../utils/responses";
 
 const taskZodSchema = z.object({
