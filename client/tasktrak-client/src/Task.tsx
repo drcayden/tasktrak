@@ -20,13 +20,14 @@ const Task = (props: Props) => {
 
   return (
     <div
-      id={props.id}
       ref={setNodeRef}
       className={styles.task}
       {...attributes}
       {...listeners}
       style={transformStyles}>
-      <h1>{props.children}</h1>
+      <div id={props.id}>
+        <h1>{props.children}</h1>
+      </div>
     </div>
   );
 };

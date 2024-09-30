@@ -16,6 +16,7 @@ type Props = {
 
 const TaskContainer = (props: Props) => {
   const { id, items } = props;
+
   const { setNodeRef } = useDroppable({ id });
 
   return (
