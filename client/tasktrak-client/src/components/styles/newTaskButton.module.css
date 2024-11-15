@@ -1,0 +1,25 @@
+.newTaskButton {
+  height: 80px;
+  width: 80px;
+  border-radius: 50%;
+  backdrop-filter: blur(8px);
+  background-color: rgba(255, 236, 215, 0.4);
+  z-index: 1;
+  position: fixed;
+  bottom: 50px;
+  right: 50px;
+  border-width: 4px;
+  border-color: rgba(0, 0, 0, 0.5);
+  border-style: solid;
+  font-size: 35px;
+}
+
+.newTaskButton:active {
+  border-width: 6px;
+  font-size: 32px;
+  background-color: rgba(255, 236, 215, 0.8);
+  border-color: rgba(93, 88, 55, 0.9);
+  transform: scale(0.9);
+  transition: 0.1s;
+  transition-timing-function: ease-in;
+}
