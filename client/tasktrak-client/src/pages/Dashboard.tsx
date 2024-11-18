@@ -23,6 +23,9 @@ const Dashboard = (props: Props) => {
           setTasks={setTasks}
           index={index}
           priority={task.priority}
+          description={task.description}
+          startedAt={task.startedAt}
+          finishBy={task.finishedAt}
         />
       ));
   };

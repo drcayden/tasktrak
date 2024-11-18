@@ -3,6 +3,7 @@ import { useDrag } from "react-dnd";
 import { cardType, ColumnTypes } from "./constants/enums";
 import type { Task } from "../../../../types/task";
 import styles from "./styles/cards.module.css";
+import moment from "moment";
 
 type Column = {
   name: "NEW" | "IN_PROGRESS" | "FINISHED" | "CANCELLED";
@@ -10,11 +11,17 @@ type Column = {
 
 function Cards({
   name,
+  description,
   priority,
+  startedAt,
+  finishBy,
   setTasks,
 }: {
   name: string;
+  description?: string;
   priority: string;
+  startedAt?: Date;
+  finishBy?: Date;
   setTasks: React.Dispatch<React.SetStateAction<Task[]>>;
   index: number;
 }) {
@@ -77,8 +84,24 @@ function Cards({
       `}
       ref={drag}>
       <div className={styles.cardContent}>
-        <p>{name}</p>
-        <p>{priority}</p>
+        <div className={styles.cardHeader}>
+          <h3 className={styles.cardTitle}>{name}</h3>
+        </div>
+        <div className={styles.cardBody}>
+          <p className={styles.cardDescription}>{description}</p>
+        </div>
+        <div className={styles.cardFooter}>
+          <p className={styles.startedDate}>
+            <small>Started: {moment(startedAt).fromNow()}</small>
+          </p>
+          <p className={styles.deadlineDate}>
+            <small>
+              {finishBy
+                ? `Deadline: ${moment(finishBy).fromNow()}`
+                : "No deadline"}
+            </small>
+          </p>
+        </div>
       </div>
     </div>
   );
