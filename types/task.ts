@@ -1,13 +1,13 @@
-type Priorities = "LOW" | "MEDIUM" | "HIGH" | "URGENT";
-type Statuses = "NEW" | "IN_PROGRESS" | "FINISHED" | "CANCELLED";
-type Sorts = "asc" | "desc";
+export type Priorities = "LOW" | "MEDIUM" | "HIGH" | "URGENT";
+export type Statuses = "NEW" | "IN_PROGRESS" | "FINISHED" | "CANCELLED";
+export type Sorts = "asc" | "desc";
 
 export type Task = {
-  id: string;
+  id: string; // Internal
   name: string;
   user: string;
-  createdAt: Date;
-  updatedAt: Date;
+  createdAt: Date; // Internal
+  updatedAt: Date; // Internal
   description?: string;
   priority: Priorities;
   deadline?: Date;

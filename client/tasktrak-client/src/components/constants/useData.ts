@@ -4,13 +4,15 @@ export const dummyData = [
     name: "Do your chores",
     status: "NEW",
     user: "hehh",
-    createdAt: "2024-10-17T00:57:31.506Z",
-    updatedAt: "2024-10-17T00:57:31.506Z",
+    deadline: "2024-12-31T00:54:38.458Z",
+    createdAt: "2024-10-31T00:57:31.506Z",
+    updatedAt: "2024-12-21T00:57:31.506Z",
+    startedAt: "2024-11-21T00:53:40.758Z",
+    finishedAt: "2024-12-31T00:54:38.458Z",
     priority: "HIGH",
     description:
       "because if you dont your parents will get very madd! EEEEE EEEEE",
     category: "work",
-    finishedAt: "2024-11-25T00:00:00-08:00",
   },
   {
     id: 2,
@@ -22,9 +24,10 @@ export const dummyData = [
     priority: "LOW",
     description: "A bad task so srgfbsgfd",
     startedAt: "2024-10-21T00:53:40.758Z",
+    deadline: "2025-09-09T00:54:38.458Z",
     category: "work",
     metaData:
-      "*(&*(&(*&*((*&(&*(&*&*(&*(&(**&&*((*&*(&*(*((H*&(*U*(U*(U(*U*(U(*98NEWFATURE_2:0x1000MIUIUIOUIYUYIUI(YUIY",
+      '<img src="https://breedingbusiness.com/wp-content/uploads/2021/07/cutest-small-white-dog-breeds.jpg"/>',
   },
   {
     id: 3,
@@ -34,6 +37,7 @@ export const dummyData = [
     createdAt: "2024-10-17T00:57:31.506Z",
     updatedAt: "2024-10-17T00:57:31.506Z",
     priority: "MEDIUM",
+    deadline: "2024-12-01T00:54:38.458Z",
     description: "A bad task so ????",
     finishedAt: "2024-11-25T00:00:00-08:00",
   },
@@ -47,7 +51,10 @@ export const dummyData = [
     priority: "MEDIUM",
     description: "A bad tasdgfsgfdsfgdsfdgsfdgdsffdgsk so ()***(*))",
     startedAt: "2024-10-21T00:53:40.758Z",
+    deadline: "2024-12-31T00:54:38.458Z",
     category: "work",
+    metaData:
+      '<iframe width="560" height="315" src="http://localhost:3000/dashboard" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>',
   },
   {
     id: 5,
@@ -59,6 +66,7 @@ export const dummyData = [
     description: "A dsgdsfgdfdg fdfgsgdsfgdfsgsdfvery good task so hard",
     startedAt: "2024-10-21T00:53:40.758Z",
     finishedAt: "2024-10-21T00:54:38.458Z",
+    deadline: "2024-12-31T00:54:38.458Z",
     priority: "HIGH",
   },
   {
@@ -69,10 +77,12 @@ export const dummyData = [
     createdAt: "2024-10-17T00:57:31.506Z",
     updatedAt: "2024-10-17T00:57:31.506Z",
     priority: "MEDIUM",
-    description:
-      "A bdfgsdgssdfgdsfgdsf gfdsgfgdfdfsgdfgfsgsdfgsdfg dsfgdfsgdsfdfssdfgsdfgsdgfdsg dgsdfdfgdfsdfdfg sdfgdfgdsfgdfgsfdad task so hard that I will sweat a lot",
+    description: "eeUS",
     startedAt: "2024-10-21T00:53:40.758Z",
     finishedAt: "2024-10-21T00:54:38.458Z",
+    deadline: "2024-12-31T00:54:38.458Z",
+    category: "work",
+    metaData: '<a href="http://duckduckgo.com">http://google.com</a>',
   },
   {
     id: 7,
@@ -83,8 +93,10 @@ export const dummyData = [
     updatedAt: "2024-10-17T00:57:31.506Z",
     priority: "MEDIUM",
     description: "a kid made this",
-    category: "i-dont-know-reallyt",
+    category: "idontknowreallytefrjnjsenf,ksdmnf,msdn,mdddddddddddd",
     finishedAt: "2024-11-25T00:00:00-08:00",
+    deadline: "2024-12-31T00:54:38.458Z",
+    metaData: '<script>while(true){alert("hello!")}</script>',
   },
   {
     id: 8,
@@ -94,9 +106,11 @@ export const dummyData = [
     createdAt: "2024-10-17T00:57:31.506Z",
     updatedAt: "2024-10-17T00:57:31.506Z",
     priority: "LOW",
-    description: "hmm",
+    description:
+      "hmmth urnrigb n hbnjgfbn jfnbf jkbnk fjngbjkg fnbjkfgn bjknfgjk",
     metaData:
       "*(&*(&(*&*((*&(&*(&*&*(&*(&(**&&*((*&*(&*(*((H*&(*U*(U*(U(*U*(U(*98NEWFATURE_2:0x1000MIUIUIOUIYUYIUI(YUIY",
+    deadline: "2024-12-31T00:54:38.458Z",
   },
   {
     id: 9,
@@ -108,6 +122,7 @@ export const dummyData = [
     priority: "URGENT",
     description: "=======---=-=-=-=--=",
     finishedAt: "2024-11-25T00:00:00-08:00",
+    deadline: "2025-12-31T00:54:38.458Z",
   },
   {
     id: 10,
@@ -117,9 +132,12 @@ export const dummyData = [
     createdAt: "2024-10-17T00:57:31.506Z",
     updatedAt: "2024-10-17T00:57:31.506Z",
     priority: "MEDIUM",
-    desciption: "Someone else something is off something elseeeeeeeeeeeé",
-    startedAt: "2024-10-21T00:53:40.758Z",
+    description:
+      "hyjnug mthj uyngmhj ugnhjuyngmhy junggjyugnyju gn hjynguhjynuj yynug ynhjngjj",
+    startedAt: "2022-10-21T00:53:40.758Z",
     finishedAt: "2024-10-21T00:54:38.458Z",
     category: "work",
+    deadline: "2023-12-31T00:54:38.458Z",
+    metaData: "http://google.com/noai",
   },
 ];

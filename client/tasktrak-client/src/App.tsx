@@ -13,19 +13,22 @@ import Dashboard from "./pages/Dashboard";
 import LandingPage from "./pages/LandingPage";
 import { DndProvider } from "react-dnd";
 import { HTML5Backend } from "react-dnd-html5-backend";
+import { TooltipProvider } from "./components/shadcn/ui/tooltip";
 
 function App() {
   return (
-    <DndProvider backend={HTML5Backend}>
-      <Router>
-        {/* <Alert /> */}
-        {/* <NavBar /> */}
-        <Routes>
-          <Route path="/" element={<LandingPage />} />
-          <Route path="/dashboard" element={<Dashboard />} />
-        </Routes>
-      </Router>
-    </DndProvider>
+    <>
+      <DndProvider backend={HTML5Backend}>
+        <TooltipProvider>
+          <Router>
+            <Routes>
+              <Route path="/" element={<LandingPage />} />
+              <Route path="/dashboard" element={<Dashboard />} />
+            </Routes>
+          </Router>
+        </TooltipProvider>
+      </DndProvider>
+    </>
   );
 }
 

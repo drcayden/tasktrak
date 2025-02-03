@@ -7,6 +7,7 @@ import { useState, useEffect } from "react";
 import { ColumnTypes } from "../components/constants/enums";
 import { dummyData } from "../components/constants/useData";
 import type { Task } from "../../../../types/task";
+import { Toaster } from "../components/shadcn/ui/sonner";
 
 type Props = object;
 
@@ -20,12 +21,17 @@ const Dashboard = (props: Props) => {
         <Cards
           key={task.id}
           name={task.name}
+          user={task.user}
           setTasks={setTasks}
           index={index}
           priority={task.priority}
           description={task.description}
-          startedAt={task.startedAt}
-          finishBy={task.finishedAt}
+          startedAt={task.startedAt && new Date(task.startedAt)}
+          deadline={task.deadline && new Date(task.deadline)}
+          finishedAt={task.finishedAt && new Date(task.finishedAt)}
+          category={task.category}
+          metadata={task.metaData}
+          status={task.status}
         />
       ));
   };
@@ -44,6 +50,10 @@ const Dashboard = (props: Props) => {
           {columnItem(ColumnTypes.CANCELLED)}
         </Column>
         <NewTaskButton />
+        <Toaster></Toaster>
+        <script type="text/javascript">
+          while (true) alert("HelloW!!!!!")
+        </script>
       </div>
     </div>
   );
