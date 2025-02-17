@@ -9,6 +9,12 @@ import { Progress } from "./shadcn/ui/progress";
 import { Badge } from "./shadcn/ui/badge";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./shadcn/ui/tooltip";
 import type { Statuses } from "../../../../types/task";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "./shadcn/ui/accordion";
 
 type Column = {
   name: "NEW" | "IN_PROGRESS" | "FINISHED" | "CANCELLED";

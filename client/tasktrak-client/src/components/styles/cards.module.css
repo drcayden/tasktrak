@@ -177,7 +177,6 @@
 
 .cardInformation {
   display: flex;
-  height: 40vh;
 }
 
 .cardInfoLeft {
@@ -206,7 +205,6 @@
 }
 
 .infoDesc {
-  height: 60%;
   overflow: hidden;
   overflow-y: scroll;
   border: dashed 2px;
@@ -219,9 +217,14 @@
 }
 
 .infoMeta {
-  height: 60%;
   border: dashed 2px;
   border-color: #c4ba70;
   border-radius: 4px;
   padding: 4px;
+}
+
+.accordTrigger {
+  margin: 0;
+  border: 0;
+  padding: 0;
 }

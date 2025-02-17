@@ -33,6 +33,12 @@ import styles from "./styles/cards.module.css";
 import { DateTime } from "luxon";
 import { finished } from "stream";
 import { Badge } from "./shadcn/ui/badge";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "./shadcn/ui/accordion";
 
 type Props = {};
 
@@ -61,6 +67,7 @@ const CardDropDown = ({
 }) => {
   const [deleteDialogOpen, setDeleteDialogOpen] = React.useState(false);
   const [infoDialogOpen, setInfoDialogOpen] = React.useState(false);
+  const [experienceVerified, setExperienceVerified] = React.useState("");
 
   const handleDeleteTask = () => {
     setDeleteDialogOpen(true);
@@ -68,6 +75,10 @@ const CardDropDown = ({
 
   const handleInfoTask = () => {
     setInfoDialogOpen(true);
+  };
+
+  const handleEVChange = (e: any) => {
+    setExperienceVerified(e.target.value);
   };
 
   return (
@@ -102,7 +113,14 @@ const CardDropDown = ({
                   <p className={styles.infoCate}>
                     Category: {<Badge variant="secondary">{category}</Badge>}
                   </p>
-                  <p className={styles.infoDesc}>Desciption: {description}</p>
+                  <p className={styles.infoDesc}>
+                    <Accordion type="single" collapsible>
+                      <AccordionItem value="item-1">
+                        <AccordionTrigger>Description</AccordionTrigger>
+                        <AccordionContent>{description}</AccordionContent>
+                      </AccordionItem>
+                    </Accordion>
+                  </p>
                 </div>
                 <div className={styles.cardInfoRight}>
                   <p className={styles.infoStat}>
@@ -133,12 +151,36 @@ const CardDropDown = ({
                       : "None"}
                   </p>
                   <p className={styles.infoMeta}>
-                    Metadata: (HTML)
-                    <div
-                      dangerouslySetInnerHTML={{
-                        __html: metadata ? metadata : "<p>No Metadata</p>",
-                      }}
-                    />
+                    <Accordion type="single" collapsible>
+                      <AccordionItem value="item-1">
+                        <AccordionTrigger>Metadata: (HTML)</AccordionTrigger>
+                        <AccordionContent>
+                          {experienceVerified === "I know what I'm doing" ? (
+                            <div
+                              dangerouslySetInnerHTML={{
+                                __html: metadata
+                                  ? metadata
+                                  : "<p>No Metadata</p>",
+                              }}
+                            />
+                          ) : (
+                            <div>
+                              <p>
+                                Typing "I know what I'm doing" will allow the
+                                metadata to execute on your browser. This is
+                                dangerous, since the metadata has not been
+                                scanned for malware. This will allow all
+                                metadata to run until your session expires.
+                              </p>
+                              <input
+                                type="text"
+                                value={experienceVerified}
+                                onChange={handleEVChange}></input>
+                            </div>
+                          )}
+                        </AccordionContent>
+                      </AccordionItem>
+                    </Accordion>
                   </p>
                 </div>
               </div>
