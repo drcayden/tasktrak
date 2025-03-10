@@ -4,7 +4,8 @@ import * as apiGateway from "aws-cdk-lib/aws-apigateway";
 import { NodejsFunction } from "aws-cdk-lib/aws-lambda-nodejs";
 import { Construct } from "constructs";
 import * as path from "path";
-import { create } from "domain";
+import * as amplify from "@aws-cdk/aws-amplify-alpha";
+import * as ssm from "aws-cdk-lib/aws-ssm";
 require("dotenv").config();
 
 // Create a Cloud Formation Stack
@@ -62,7 +63,7 @@ class MyStack extends awsCdkLib.Stack {
 
     // Create an API Gateway Resource - /task
     const taskResource = api.root.addResource("task");
-    
+
     // Create a method for the /task resource
     taskResource.addMethod(
       "POST",
@@ -99,10 +100,10 @@ class MyStack extends awsCdkLib.Stack {
       functionName: "cancelTaskFunction",
       memorySize: 128, // How much memory should be allocated to the function? Also affects the CPU
       bundling: {
-      minify: true, // Should the code be minified?
+        minify: true, // Should the code be minified?
       },
       environment: {
-      mDbId: process.env.mDBConectionString,
+        mDbId: process.env.mDBConectionString,
       } as { [key: string]: string },
     });
 
@@ -122,10 +123,10 @@ class MyStack extends awsCdkLib.Stack {
       functionName: "finishTaskFunction",
       memorySize: 128, // How much memory should be allocated to the function? Also affects the CPU
       bundling: {
-      minify: true, // Should the code be minified?
+        minify: true, // Should the code be minified?
       },
       environment: {
-      mDbId: process.env.mDBConectionString,
+        mDbId: process.env.mDBConectionString,
       } as { [key: string]: string },
     });
 
@@ -137,7 +138,7 @@ class MyStack extends awsCdkLib.Stack {
       "POST",
       new apiGateway.LambdaIntegration(finishTaskFn),
     );
-    
+
     const startTaskFn = new NodejsFunction(this, "startTaskFunction", {
       runtime: lambda.Runtime.NODEJS_20_X, // What is the runtime of the lambda function
       entry: path.join(__dirname, "./src/api/startTask.ts"), // Where is the file that we want to run?
@@ -145,7 +146,7 @@ class MyStack extends awsCdkLib.Stack {
       functionName: "startTaskFunction",
       memorySize: 128, // How much memory should be allocated to the function? Also affects the CPU ;DEFAULT=128
       bundling: {
-      minify: true, // Should the code be minified?
+        minify: true, // Should the code be minified?
       },
       environment: {
         mDbId: process.env.mDBConectionString,
@@ -168,7 +169,7 @@ class MyStack extends awsCdkLib.Stack {
       functionName: "updateTaskFunction",
       memorySize: 128, // How much memory should be allocated to the function? Also affects the CPU ;DEFAULT=128
       bundling: {
-      minify: true, // Should the code be minified?
+        minify: true, // Should the code be minified?
       },
       environment: {
         mDbId: process.env.mDBConectionString,
@@ -203,6 +204,29 @@ class MyStack extends awsCdkLib.Stack {
       "GET",
       new apiGateway.LambdaIntegration(listTaskFn),
     );
+
+    // Front End Application
+
+    // Secret value for our private github token
+    const githubToken = awsCdkLib.SecretValue.ssmSecure(
+      "/github/oauthToken",
+      "1",
+    );
+
+    // Create amplify app
+    const amplifyApp = new amplify.App(this, "taskTrakFE", {
+      sourceCodeProvider: new amplify.GitHubSourceCodeProvider({
+        owner: "drcayden",
+        repository: "tasktrak",
+        oauthToken: githubToken,
+      }),
+    });
+
+    // Branch to deploy
+    const mainBranch = amplifyApp.addBranch("main");
+    new awsCdkLib.CfnOutput(this, "taskTrakUrl", {
+      value: mainBranch.arn,
+    });
   }
 }
 
