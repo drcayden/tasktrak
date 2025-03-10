@@ -43,7 +43,7 @@ function Cards({
   category?: string;
   metadata?: string;
   status: Statuses;
-  setTasks: React.Dispatch<React.SetStateAction<Task[]>>;
+  setTasks: React.Dispatch<React.SetStateAction<Task[] | undefined>>;
   index: number;
 }) {
   const PriorityStyles: Record<string, string> = {
@@ -61,7 +61,8 @@ function Cards({
   ];
 
   const taskColumnChange = (CurrentTask: Task, columnName: string) => {
-    setTasks((prevState: Task[]) => {
+    setTasks((prevState: Task[] | undefined) => {
+      if (!prevState) return;
       return prevState.map((item: any) => {
         return {
           ...item,

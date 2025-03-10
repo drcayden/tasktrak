@@ -14,6 +14,7 @@ import LandingPage from "./pages/LandingPage";
 import { DndProvider } from "react-dnd";
 import { HTML5Backend } from "react-dnd-html5-backend";
 import { TooltipProvider } from "./components/shadcn/ui/tooltip";
+import Auth from "./pages/Auth";
 
 function App() {
   return (
@@ -24,6 +25,7 @@ function App() {
             <Routes>
               <Route path="/" element={<LandingPage />} />
               <Route path="/dashboard" element={<Dashboard />} />
+              <Route path="/auth" element={<Auth />} />
             </Routes>
           </Router>
         </TooltipProvider>

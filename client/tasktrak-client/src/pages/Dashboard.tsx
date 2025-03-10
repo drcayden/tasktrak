@@ -8,11 +8,15 @@ import { ColumnTypes } from "../components/constants/enums";
 import { dummyData } from "../components/constants/useData";
 import type { Task } from "../../../../types/task";
 import { Toaster } from "../components/shadcn/ui/sonner";
+import UserActions from "../components/UserActions";
 
 type Props = object;
 
 const Dashboard = (props: Props) => {
-  const [tasks, setTasks] = useState<Task[]>(dummyData as unknown as Task[]);
+  const [tasks, setTasks] = useState<Task[] | undefined>(
+    dummyData as unknown as Task[],
+  );
+  // const [tasks, setTasks] = useState<Task[]>();
 
   const columnItem = (columnName: string) => {
     return tasks
@@ -38,6 +42,7 @@ const Dashboard = (props: Props) => {
 
   return (
     <div className="App">
+      <UserActions />
       <div className="examplePage">
         <Column name={ColumnTypes.NEW}>{columnItem(ColumnTypes.NEW)}</Column>
         <Column name={ColumnTypes.IN_PROGRESS}>

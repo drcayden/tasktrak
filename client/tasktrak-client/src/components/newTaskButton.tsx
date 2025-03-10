@@ -128,16 +128,6 @@ const NewTaskButton = (props: Props) => {
                     </div>
                   </PopoverContent>
                 </Popover>
-                <div className="grid grid-cols-4 items-center gap-4">
-                  <Label htmlFor="description" className="text-right">
-                    Description
-                  </Label>
-                  <Input
-                    id="description"
-                    value="this task does this or that... etc etc..."
-                    className="col-span-3"
-                  />
-                </div>
               </div>
             </div>
           </DialogHeader>
