@@ -4,8 +4,7 @@ import * as apiGateway from "aws-cdk-lib/aws-apigateway";
 import { NodejsFunction } from "aws-cdk-lib/aws-lambda-nodejs";
 import { Construct } from "constructs";
 import * as path from "path";
-import * as amplify from "@aws-cdk/aws-amplify-alpha";
-import * as ssm from "aws-cdk-lib/aws-ssm";
+
 require("dotenv").config();
 
 // Create a Cloud Formation Stack
@@ -204,29 +203,6 @@ class MyStack extends awsCdkLib.Stack {
       "GET",
       new apiGateway.LambdaIntegration(listTaskFn),
     );
-
-    // Front End Application
-
-    // Secret value for our private github token
-    const githubToken = awsCdkLib.SecretValue.ssmSecure(
-      "/github/oauthToken",
-      "1",
-    );
-
-    // Create amplify app
-    const amplifyApp = new amplify.App(this, "taskTrakFE", {
-      sourceCodeProvider: new amplify.GitHubSourceCodeProvider({
-        owner: "drcayden",
-        repository: "tasktrak",
-        oauthToken: githubToken,
-      }),
-    });
-
-    // Branch to deploy
-    const mainBranch = amplifyApp.addBranch("main");
-    new awsCdkLib.CfnOutput(this, "taskTrakUrl", {
-      value: mainBranch.arn,
-    });
   }
 }
 
