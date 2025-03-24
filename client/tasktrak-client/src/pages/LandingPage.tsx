@@ -7,7 +7,7 @@ type Props = {};
 async function testApi() {
   console.log("Hello World!!");
   try {
-    const res = await get({ apiName: "taskTrakApi", path: "/hello" });
+    const res = await get({ apiName: "taskTrakApi", path: "hello" });
     console.log(res);
   } catch (e) {
     console.log(e);
