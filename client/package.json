@@ -20,5 +20,8 @@
   "bugs": {
     "url": "https://github.com/drcayden/tasktrak/issues"
   },
-  "homepage": "https://github.com/drcayden/tasktrak#readme"
+  "homepage": "https://github.com/drcayden/tasktrak#readme",
+  "engines": {
+   "node": ">=22.2.0"
+  }
 }
